@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "if size == n + 1: return 1",
+      "id": "base",
+      "lean_fragment": "| 0, _, _ => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "i, j = untried.pop()",
+      "id": "pop",
+      "lean_fragment": "| p :: rest =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "new = [(i+k, j+1) for k in range(4) if 2*(i+k) <= 3*(j+1) and (i+k, j+1) not in seen]",
+      "id": "legal-children",
+      "lean_fragment": "  ((List.range 4).map (fun k => (p.1 + k, p.2 + 1))).filter\n    (fun q => decide (2 * q.1 ≤ 3 * q.2 ∧ q ∉ seen))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "grow(untried + new, seen | set(new), size + 1)",
+      "id": "branch",
+      "lean_fragment": "child (fresh.reverse ++ rest) (seen ∪ fresh.toFinset)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "while untried:",
+      "id": "remaining",
+      "lean_fragment": "scanFrontier child seen rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "total, untried = 0, list(untried)",
+      "id": "stop-empty",
+      "lean_fragment": "| [] => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "size + 1)",
+      "id": "depth",
+      "lean_fragment": "| m + 1, pending, seen => scanFrontier (growthCount m) seen pending",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "return grow([(0, 0)], {(0, 0)}, 0)",
+      "id": "initial",
+      "lean_fragment": "∀ n : ℕ, growthCount (n + 1) [(0, 0)] {(0, 0)} = fourCount leftHalf n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-50299568702ca76841ea68fa98693b3bf18176d2",
+  "reading": {
+    "en": {
+      "contribution": "The target compares a recursive enumeration with an independent count of finite subsets at every size.",
+      "credit": "Jeff Sponaugle supplied the growth algorithm in December 2026 in Alain Denise’s OEIS entry A011791, revision twenty.",
+      "motivation": "A reachable set can be grown in several orders. Counting it once requires a rule that partitions possible completions.",
+      "statement": "For every $n\\ge0$, does the listed growth algorithm, initialized with the origin as its only pending and seen site and size zero, return exactly $a(n)$ when the stopping size is $n+1$?",
+      "title": "Correctness of the growth algorithm for directed animals in a half plane"
+    },
+    "zh": {
+      "contribution": "这一命题要求递归枚举与直接统计有限子集在每种大小下都给出相同计数。",
+      "credit": "Jeff Sponaugle 于二〇二六年十二月在 Alain Denise 的整数数列在线百科全书条目 A011791 第二十版中给出了生长枚举程序。",
+      "motivation": "同一个可达集合能按多种顺序生成。要避免重复计数，需要把所有可能的补全划分给不同分支。",
+      "statement": "对每个 $n\\ge0$，按原程序将原点设为唯一待选点和唯一已见点，从大小为零开始，以 $n+1$ 为停止大小，算法返回值是否恰为 $a(n)$？",
+      "title": "半平面有向格点动物生长枚举算法的正确性"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-041102-66EE-CorrectnessOfHalfPlaneDirectedAnimalGrowth",
+  "review_scope": {
+    "boundary_cases": "A zero remaining size contributes one even when the pending list is empty. At positive remaining size an empty list contributes zero. Points on the boundary are retained.",
+    "correspondence": {
+      "conclusion": "For every $n\\ge0$, does the listed growth algorithm, initialized with the origin as its only pending and seen site and size zero, return exactly $a(n)$ when the stopping size is $n+1$?",
+      "correspondence": "Reversal turns the last element into the head and appending children into prepending their reverse. The excluded sibling branch continues on the tail with its own original seen set. The seen set is the disjoint union of chosen, excluded and still pending sites. Each pending site is reachable by adding it to the chosen set, with the root supplied initially. A completion containing any unchosen point must have a pending site on a root path to such a point. Assign the completion to the first pending member in pop order. Earlier popped sites stay seen and cannot be rediscovered. Only the chosen branch extends its own seen set. This is the invariant needed for uniqueness and completeness.",
+      "definitions": "At positive height each site needs one predecessor inside the set. Height decreases strictly on tracing a path back, so the root is reached. Conversely the last edge gives such a predecessor. A path to height j visits j plus one distinct sites. Thus j is at most n and the horizontal coordinate is between zero and three times n. The finite rectangle loses no sets and each subset occurs once. The list in Lean reverses the order of the source list. The recursion argument counts the number of sites still needed.",
+      "hypotheses": "A directed animal is a finite set containing $(0,0)$. Every site has a path from the origin within the set using steps $(k,1)$ with $k\\in\\{0,1,2,3\\}$. For $n\\ge0$, let $a(n)$ count such sets of size $n+1$ with $2i\\le3j$ at every site $(i,j)$. Interpret the listing as a mathematical recursion with unbounded natural numbers and lists. The last pending site is popped first. Each recursive branch adds unseen legal children to the end in order of increasing horizontal increment. Already seen sites stay excluded from discovery.",
+      "reviewer": "site-review-6gE1pMg1rH3jWtWooPNnWo-E_R87iobj4Xz0sYBhOoc",
+      "scope": "Enumeration by growth, lines 12 to 22",
+      "source_statement": "For every $n\\ge0$, does the listed growth algorithm, initialized with the origin as its only pending and seen site and size zero, return exactly $a(n)$ when the stopping size is $n+1$?"
+    },
+    "dependencies": "Finite sets, powersets and list recursion. The inner scan consumes the pending list, and each chosen point decreases the remaining size.",
+    "domains": "All natural inputs. The frontier is a finite list of pairs of naturals. Seen sites form a finite set. Sizes and return values are natural numbers.",
+    "nonvacuity": "At index zero the root is chosen and the depth reaches zero. At index one the two legal children give two distinct branches.",
+    "preparer": "site-publication-50299568702ca76841ea68fa98693b3bf18176d2",
+    "reviewer": "site-review-6gE1pMg1rH3jWtWooPNnWo-E_R87iobj4Xz0sYBhOoc",
+    "source_sha256": "552ed9e45150007cc1e6069c1acee7ab8a985d7fb8d4c9649af23b3bbddca2b2",
+    "target_digest": "161e6e55a1de3eb9717585a568e6fdb6f9666f1b7394dcb6413534d530274405"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeff Sponaugle"
+    ],
+    "locator": "Enumeration by growth, lines 12 to 22",
+    "path": "README.md",
+    "prior_credit": "Jeff Sponaugle supplied the growth algorithm in December 2026 in Alain Denise’s OEIS entry A011791, revision twenty.",
+    "revision": "50299568702ca76841ea68fa98693b3bf18176d2",
+    "sha256": "552ed9e45150007cc1e6069c1acee7ab8a985d7fb8d4c9649af23b3bbddca2b2"
+  },
+  "source_digest": "552ed9e45150007cc1e6069c1acee7ab8a985d7fb8d4c9649af23b3bbddca2b2",
+  "sources": {
+    "README.md": {
+      "sha256": "552ed9e45150007cc1e6069c1acee7ab8a985d7fb8d4c9649af23b3bbddca2b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fourAnimal (S : Finset (ℕ × ℕ)) : Prop :=\n  (0, 0) ∈ S ∧ ∀ p ∈ S, p = (0, 0) ∨\n    ∃ q ∈ S, ∃ k : ℕ, k ≤ 3 ∧ p = (q.1 + k, q.2 + 1)\n\ndef leftHalf (p : ℕ × ℕ) : Prop := 2 * p.1 ≤ 3 * p.2\n\nnoncomputable def fourCount (side : (ℕ × ℕ) → Prop) (n : ℕ) : ℕ := by\n  classical\n  exact (((Finset.range (3 * n + 1) ×ˢ Finset.range (n + 1)).powerset).filter\n    (fun S => S.card = n + 1 ∧ fourAnimal S ∧ ∀ p ∈ S, side p)).card\n\ndef unseenChildren (p : ℕ × ℕ) (seen : Finset (ℕ × ℕ)) : List (ℕ × ℕ) :=\n  ((List.range 4).map (fun k => (p.1 + k, p.2 + 1))).filter\n    (fun q => decide (2 * q.1 ≤ 3 * q.2 ∧ q ∉ seen))\n\ndef scanFrontier (child : List (ℕ × ℕ) → Finset (ℕ × ℕ) → ℕ)\n    (seen : Finset (ℕ × ℕ)) : List (ℕ × ℕ) → ℕ\n  | [] => 0\n  | p :: rest =>\n    let fresh := unseenChildren p seen\n    child (fresh.reverse ++ rest) (seen ∪ fresh.toFinset) +\n      scanFrontier child seen rest\n\ndef growthCount : ℕ → List (ℕ × ℕ) → Finset (ℕ × ℕ) → ℕ\n  | 0, _, _ => 1\n  | m + 1, pending, seen => scanFrontier (growthCount m) seen pending\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, growthCount (n + 1) [(0, 0)] {(0, 0)} = fourCount leftHalf n\n",
+    "state": "preparing",
+    "target_digest": "161e6e55a1de3eb9717585a568e6fdb6f9666f1b7394dcb6413534d530274405"
+  },
+  "target_id": "proposition"
+}
