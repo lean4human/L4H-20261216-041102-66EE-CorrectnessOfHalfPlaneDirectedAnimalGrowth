@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-041102-66EE-CorrectnessOfHalfPlaneDirectedAnimalGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "161e6e55a1de3eb9717585a568e6fdb6f9666f1b7394dcb6413534d530274405",
+      "source": {
+        "revision": "50299568702ca76841ea68fa98693b3bf18176d2",
+        "path": "README.md",
+        "sha256": "552ed9e45150007cc1e6069c1acee7ab8a985d7fb8d4c9649af23b3bbddca2b2",
+        "authors": [
+          "Jeff Sponaugle"
+        ],
+        "locator": "Enumeration by growth, lines 12 to 22",
+        "prior_credit": "Jeff Sponaugle supplied the growth algorithm in December 2026 in Alain Denise’s OEIS entry A011791, revision twenty."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge0$, does the listed growth algorithm, initialized with the origin as its only pending and seen site and size zero, return exactly $a(n)$ when the stopping size is $n+1$?",
+          "title": "Correctness of the growth algorithm for directed animals in a half plane",
+          "value": "The target compares a recursive enumeration with an independent count of finite subsets at every size."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge0$，按原程序将原点设为唯一待选点和唯一已见点，从大小为零开始，以 $n+1$ 为停止大小，算法返回值是否恰为 $a(n)$？",
+          "title": "半平面有向格点动物生长枚举算法的正确性",
+          "value": "这一命题要求递归枚举与直接统计有限子集在每种大小下都给出相同计数。"
+        }
+      }
+    }
+  }
 }
