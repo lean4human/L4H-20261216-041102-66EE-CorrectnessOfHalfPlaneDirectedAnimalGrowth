@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "base",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "When the chosen size reaches the target, the branch contributes one before inspecting the frontier. Remaining zero expresses that exact stopping rule.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "pop",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "The Lean stack is the reverse of the pending Python list. Its head is the site removed by the source pop, and its tail is the remaining reversed list.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "legal-children",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "Range four gives the four increments in increasing order. A child raises height by one and is retained exactly when inside the boundary and absent from seen.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "branch",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "Prepending the reversed new children to the rest reverses the appended Python list. Union with the new children records the exact branch-specific seen set.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "remaining",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "Scanning the tail with the same child recurrence and original seen set sums over sibling branches, preserving omissions of preceding pending sites.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "stop-empty",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "An exhausted frontier contributes zero when a positive number of chosen sites is still needed. Zero remaining was handled before the scan begins.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "depth",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "Each chosen site decreases the remaining count by one. A sibling omission only shortens the frontier and leaves the remaining count fixed.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root-only computation gives one. At the next input the only eligible children of the root have horizontal coordinate zero or one.",
+      "clause": "initial",
+      "conclusion": "The returned number is compared with an independent finite-set count at the same size for every input. The model retains the frontier and seen state.",
+      "definitions": "The initial root is both pending and seen. Since the selected set is empty, the remaining count starts at one more than the input.",
+      "dependencies": "Lean uses finite sets, list recursion and natural-number arithmetic. The mathematical count enumerates finite subsets of a bounding rectangle.",
+      "hypotheses": "All coordinates are natural numbers. Children rise by one row, move right by at most three and satisfy the original closed half-plane inequality.",
+      "nonvacuity": "A vertical chain is an admissible animal for every size. Direct enumeration and execution agree for the first five entries.",
+      "quantifiers": "The statement binds every natural input. The pending list is finite and the recursion counts a finite number of remaining choices.",
+      "scope_and_credit": "The code listing and its initial call come from the fixed OEIS edition. The target captures the listing as an unbounded mathematical recursion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "436db51f81610ccc054708c60c7df7ecdc0affde4512dab3f90633a44a3ee52d",
+  "repository": "lean4human/L4H-20261216-041102-66EE-CorrectnessOfHalfPlaneDirectedAnimalGrowth",
+  "reviewer_operation": "site-review-6gE1pMg1rH3jWtWooPNnWo-E_R87iobj4Xz0sYBhOoc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target compares the source routine’s exact initial call with an independent definition of the number of animals at every input. The source tail pop corresponds to removing the head of the reversed list. A recursive branch adds fresh children to the reversed frontier and extends only its own seen set. The unchanged seen set in the sibling scan preserves the exclusions. A predecessor path to level j uses j extra sites, so the counting box includes all animals of the requested size.",
+  "source_digest": "552ed9e45150007cc1e6069c1acee7ab8a985d7fb8d4c9649af23b3bbddca2b2",
+  "target_id": "proposition"
+}
